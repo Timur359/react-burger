@@ -1,9 +1,9 @@
 import { Tab } from '@krgaa/react-developer-burger-ui-components';
 import { useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
-import { useAppDispatch, useAppSelector } from '@services/hooks';
+import { useAppSelector } from '@services/hooks';
 import { selectCounters } from '@services/selectors';
-import { setSelectedIngredient } from '@services/slices/ingredients-slice';
 
 import { TAB_LIST } from './constants';
 import { IngredientItem } from './ingridient-item';
@@ -18,8 +18,9 @@ type TBurgerIngredientsProps = {
 
 export const BurgerIngredients = ({ ingredients }: TBurgerIngredientsProps): React.JSX.Element => {
   const [activeTab, setActiveTab] = useState<string>(TAB_LIST.BUN);
-  const dispatch = useAppDispatch();
   const counters = useAppSelector(selectCounters);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const bunsRef = useRef<HTMLHeadingElement>(null);
   const saucesRef = useRef<HTMLHeadingElement>(null);
@@ -73,7 +74,10 @@ export const BurgerIngredients = ({ ingredients }: TBurgerIngredientsProps): Rea
   };
 
   const handleIngredientClick = (ingredient: TIngredient): void => {
-    dispatch(setSelectedIngredient(ingredient));
+    console.log('work');
+    void navigate(`/ingredients/${ingredient._id}`, {
+      state: { background: location },
+    });
   };
 
   return (

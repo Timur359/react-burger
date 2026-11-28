@@ -1,4 +1,5 @@
 import { Counter, CurrencyIcon } from '@krgaa/react-developer-burger-ui-components';
+import { useCallback } from 'react';
 import { useDrag } from 'react-dnd';
 
 import type { TIngredient } from '@utils/types';
@@ -28,9 +29,16 @@ export const IngredientItem = ({
     }),
   });
 
+  const dragRefCallback = useCallback(
+    (node: HTMLDivElement | null): void => {
+      dragRef(node);
+    },
+    [dragRef]
+  );
+
   return (
     <div
-      ref={dragRef}
+      ref={dragRefCallback}
       className={styles.card}
       style={{ opacity: isDragging ? 0.5 : 1 }}
       onClick={onClick}

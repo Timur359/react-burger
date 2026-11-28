@@ -8,8 +8,8 @@ import { useDrop } from 'react-dnd';
 
 import { useAppDispatch, useAppSelector } from '@services/hooks';
 import { selectTotalPrice } from '@services/selectors';
-import { addIngredient } from '@services/slices/constructor-slice';
-import { sendOrder } from '@services/slices/order-slice';
+import { addIngredient } from '@services/slices/constructor-slice/constructor-slice';
+import { sendOrder } from '@services/slices/order-slice/order-slice';
 
 import { ConstructorItem } from './constructor-item';
 
@@ -37,6 +37,13 @@ export const BurgerConstructor = (): React.JSX.Element => {
     }),
   });
 
+  const dropRef = useCallback(
+    (node: HTMLDivElement | null): void => {
+      dropTarget(node);
+    },
+    [dropTarget]
+  );
+
   const handleOrder = useCallback((): void => {
     if (!bun) return;
 
@@ -47,7 +54,7 @@ export const BurgerConstructor = (): React.JSX.Element => {
 
   return (
     <section
-      ref={dropTarget}
+      ref={dropRef}
       className={`${styles.burger_constructor} ${isHover ? styles.hover : ''}`}
     >
       {bun ? (
