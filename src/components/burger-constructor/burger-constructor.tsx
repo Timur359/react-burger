@@ -5,6 +5,7 @@ import {
 } from '@krgaa/react-developer-burger-ui-components';
 import { useCallback } from 'react';
 import { useDrop } from 'react-dnd';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { useAppDispatch, useAppSelector } from '@services/hooks';
 import { selectTotalPrice } from '@services/selectors';
@@ -23,9 +24,12 @@ type TDropCollectedProps = {
 
 export const BurgerConstructor = (): React.JSX.Element => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const location = useLocation();
   const { bun, ingredients } = useAppSelector((state) => state.burgerConstructor);
   const totalPrice = useAppSelector(selectTotalPrice);
   const { isLoading } = useAppSelector((state) => state.order);
+  const user = useAppSelector((state) => state.user.user);
 
   const [{ isHover }, dropTarget] = useDrop<TIngredient, unknown, TDropCollectedProps>({
     accept: 'ingredient',
@@ -47,10 +51,15 @@ export const BurgerConstructor = (): React.JSX.Element => {
   const handleOrder = useCallback((): void => {
     if (!bun) return;
 
+    if (!user) {
+      void navigate('/login', { state: { from: location } });
+      return;
+    }
+
     const ids = [bun._id, ...ingredients.map((i) => i._id), bun._id];
 
     void dispatch(sendOrder(ids));
-  }, [bun, ingredients, dispatch]);
+  }, [bun, ingredients, dispatch, user, navigate, location]);
 
   return (
     <section

@@ -3,7 +3,7 @@ import { useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { useAppSelector } from '@services/hooks';
-import { selectCounters } from '@services/selectors';
+import { selectCounters, selectIngredients } from '@services/selectors';
 
 import { TAB_LIST } from './constants';
 import { IngredientItem } from './ingridient-item';
@@ -12,13 +12,10 @@ import type { TIngredient } from '@utils/types';
 
 import styles from './burger-ingredients.module.css';
 
-type TBurgerIngredientsProps = {
-  ingredients: TIngredient[];
-};
-
-export const BurgerIngredients = ({ ingredients }: TBurgerIngredientsProps): React.JSX.Element => {
+export const BurgerIngredients = (): React.JSX.Element => {
   const [activeTab, setActiveTab] = useState<string>(TAB_LIST.BUN);
   const counters = useAppSelector(selectCounters);
+  const ingredients = useAppSelector(selectIngredients);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -74,7 +71,6 @@ export const BurgerIngredients = ({ ingredients }: TBurgerIngredientsProps): Rea
   };
 
   const handleIngredientClick = (ingredient: TIngredient): void => {
-    console.log('work');
     void navigate(`/ingredients/${ingredient._id}`, {
       state: { background: location },
     });
