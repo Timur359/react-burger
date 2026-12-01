@@ -1,0 +1,11 @@
+export { FeedPage } from './feed';
+export { ForgotPasswordPage } from './forgot-password';
+export { Home } from './home';
+export { IngredientDetailsPage } from './ingredient-details';
+export { LoginPage } from './login';
+export { NotFoundPage } from './not-found';
+export { ProfileOrdersPage } from './profile-orders';
+export { ProfilePage } from './profile';
+export { ProfileInfo } from './profile/profile-info';
+export { RegisterPage } from './register';
+export { ResetPasswordPage } from './reset-password';
