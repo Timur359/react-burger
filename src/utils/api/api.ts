@@ -13,13 +13,13 @@ const BASE_URL = 'https://new-stellarburgers.education-services.ru/api';
 
 export const api: AxiosInstance = create({
   baseURL: BASE_URL,
-  timeout: 10000,
+  timeout: 100000,
   headers: { 'Content-Type': 'application/json' },
 });
 
 const authApi: AxiosInstance = create({
   baseURL: BASE_URL,
-  timeout: 10000,
+  timeout: 100000,
   headers: { 'Content-Type': 'application/json' },
 });
 
