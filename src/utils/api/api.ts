@@ -41,7 +41,7 @@ export const clearTokens = (): void => {
   localStorage.removeItem(REFRESH_KEY);
 };
 
-// Refresh
+// Refresh token
 
 export const refreshToken = async (): Promise<TRefreshResponse> => {
   const token = getRefreshToken();
