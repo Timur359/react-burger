@@ -10,34 +10,32 @@
   margin: 0 auto;
 }
 
-/* stylelint-disable selector-class-pattern */
-
-.menu_part_left {
+.menuPartLeft {
   display: flex;
   flex-basis: 35%;
 }
 
-/* stylelint-enable selector-class-pattern */
-
 .link {
   display: flex;
+  align-items: center;
   color: var(--text-inactive-color);
   text-decoration: none;
+  transition: color 0.2s;
 }
 
-.link_active {
+.link:hover {
   color: var(--text-primary-color);
 }
 
-/* stylelint-disable selector-class-pattern */
+.linkActive {
+  color: var(--text-primary-color);
+}
 
-.link_position_last {
+.linkPositionLast {
   display: flex;
   flex-basis: 35%;
   justify-content: flex-end;
 }
-
-/* stylelint-enable selector-class-pattern */
 
 .logo {
   display: flex;

@@ -1,0 +1,23 @@
+.title {
+  width: 100%;
+  max-width: 1260px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.main {
+  display: flex;
+  justify-content: space-between;
+  width: 1240px;
+  height: calc(100vh - 88px - 100px);
+  margin: 0 auto;
+  padding-bottom: 50px;
+  overflow: hidden;
+}
+
+@media (width <= 1024px) {
+  .main {
+    flex-direction: column;
+    align-items: center;
+  }
+}

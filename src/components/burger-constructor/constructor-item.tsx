@@ -3,7 +3,10 @@ import { useRef } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 
 import { useAppDispatch } from '@services/hooks';
-import { moveIngredient, removeIngredient } from '@services/slices/constructor-slice';
+import {
+  moveIngredient,
+  removeIngredient,
+} from '@services/slices/constructor-slice/constructor-slice';
 
 import type { TIngredient } from '@utils/types';
 
